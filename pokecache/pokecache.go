@@ -17,7 +17,7 @@ type Response struct {
 
 type cacheEntry struct {
 	createdAt time.Time
-	val       Response
+	val       any
 }
 
 type Cache struct {
@@ -48,7 +48,7 @@ func NewCache(interval time.Duration) *Cache {
 	return res
 }
 
-func (c *Cache) Add(key string, val Response) {
+func (c *Cache) Add(key string, val any) {
 	c.mux.Lock()
 	defer c.mux.Unlock()
 	c.data[key] = cacheEntry{
@@ -57,7 +57,7 @@ func (c *Cache) Add(key string, val Response) {
 	}
 }
 
-func (c *Cache) Get(key string) (Response, bool) {
+func (c *Cache) Get(key string) (any, bool) {
 	c.mux.Lock()
 	defer c.mux.Unlock()
 	v, ok := c.data[key]

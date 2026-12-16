@@ -29,6 +29,11 @@ func main() {
 				description: "displays the name of 20 location areas in the Pokemon world but each subsequent call displays the previous 20 locations",
 				callback:    commandMapb,
 			},
+			"explore": {
+				name: "explore",
+				description: "lists all the pokemon in the given area taking an argument",
+				callback: commandExplore,
+			},
 		},
 		Cache: pokecache.NewCache(5 * time.Minute),
 	}
