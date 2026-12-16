@@ -5,28 +5,22 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/Abedoulaye/Pokedex/pokecache"
 )
 
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
-var commands = map[string]cliCommand{
-	"exit": {
-		name:        "exit",
-		description: "Exit the Pokedex",
-		callback:    commandExit,
-	},
-	"help": {
-		name:        "help",
-		description: "How to use this tool",
-		callback:    commandHelp,
-	},
+type config struct {
+	commands map[string]cliCommand
+	Next     string
+	Previous string
+	Cache    *pokecache.Cache
 }
-
-var config struct{}
 
 func cleanInput(text string) []string {
 	text = strings.ToLower(text)
@@ -50,7 +44,7 @@ func cleanInput(text string) []string {
 	return res
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin) // Scanner scanner = new Scanner(System.in);
 
 	for {
@@ -61,7 +55,7 @@ func startRepl() {
 		input := cleanInput(scanner.Text())
 		word := input[0]
 		var command string
-		for key := range commands {
+		for key := range cfg.commands {
 			if word == key {
 				command = key
 			}
@@ -69,7 +63,7 @@ func startRepl() {
 		if command == "" {
 			fmt.Println("Unknown command")
 		} else {
-			if err := commands[command].callback(); err != nil {
+			if err := cfg.commands[command].callback(cfg); err != nil {
 				fmt.Printf("Error!: %v\n", err)
 			}
 		}

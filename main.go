@@ -1,6 +1,37 @@
 package main
 
+import (
+	"time"
+
+	"github.com/Abedoulaye/Pokedex/pokecache"
+)
 
 func main() {
-	startRepl()
+	cfg := &config{
+		commands: map[string]cliCommand{
+			"exit": {
+				name:        "exit",
+				description: "Exit the Pokedex",
+				callback:    commandExit,
+			},
+			"help": {
+				name:        "help",
+				description: "Displays how to use the Pokedex",
+				callback:    commandHelp,
+			},
+			"map": {
+				name:        "map",
+				description: "displays the names of 20 location areas in the Pokemon world. Each subsequent call to map displays the next 20 locations, and so on.",
+				callback:    commandMap,
+			},
+			"mapb": {
+				name:        "mapb",
+				description: "displays the name of 20 location areas in the Pokemon world but each subsequent call displays the previous 20 locations",
+				callback:    commandMapb,
+			},
+		},
+		Cache: pokecache.NewCache(5 * time.Minute),
+	}
+	startRepl(cfg)
 }
+
