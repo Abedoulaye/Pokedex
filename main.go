@@ -40,9 +40,14 @@ func main() {
 				callback:    commandCatch,
 			},
 			"inspect": {
-				name: "inspect",
+				name:        "inspect",
 				description: "inspects details about a caught pokemon",
-				callback: commandInspect,
+				callback:    commandInspect,
+			},
+			"pokedex": {
+				name:        "pokedex",
+				description: "checks current pokedex",
+				callback:    commandPokedex,
 			},
 		},
 		Cache:   pokecache.NewCache(5 * time.Minute),
