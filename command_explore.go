@@ -19,7 +19,7 @@ type CityResponse struct {
 func commandExplore(cfg *config, args []string) error {
 	if len(args) == 0 {
 		return fmt.Errorf("explore requires a location area name")
-	}
+	} 
 	name := args[0]
 	url := fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%s/", name)
 	jsonStuff, ok := cfg.Cache.Get(url)

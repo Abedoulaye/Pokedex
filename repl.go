@@ -20,6 +20,7 @@ type config struct {
 	Next     string
 	Previous string
 	Cache    *pokecache.Cache
+	Pokedex map[string]Pokemon
 }
 
 func cleanInput(text string) []string {

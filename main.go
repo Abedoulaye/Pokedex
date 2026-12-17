@@ -30,13 +30,23 @@ func main() {
 				callback:    commandMapb,
 			},
 			"explore": {
-				name: "explore",
+				name:        "explore",
 				description: "lists all the pokemon in the given area taking an argument",
-				callback: commandExplore,
+				callback:    commandExplore,
+			},
+			"catch": {
+				name:        "catch",
+				description: "catch a pokemon",
+				callback:    commandCatch,
+			},
+			"inspect": {
+				name: "inspect",
+				description: "inspects details about a caught pokemon",
+				callback: commandInspect,
 			},
 		},
-		Cache: pokecache.NewCache(5 * time.Minute),
+		Cache:   pokecache.NewCache(5 * time.Minute),
+		Pokedex: make(map[string]Pokemon),
 	}
 	startRepl(cfg)
 }
-
